@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/patch_eigen34.sh, docker/fetch_labels.py, docker/fetch_kitti_seq.py, docker/scan_context.py, docker/eval_pr.py
 base_image: ubuntu:24.04
-gpu_required: no
+gpu_required: "no"
 data: downloaded KITTI odometry seq 07 velodyne (1101 scans, 2.0 GB, range requests from the official zip) + SegNet4D labels for seq 07 (7 MB compressed / 512 MB unpacked) and SSC neg_100 pairs, extracted by range requests from the authors' public OneDrive zip (500 MB)
 demo: eval_lcd_seq (SD-SGM) on all 185133 SSC distance-based pairs of KITTI 07 (1833 positives) with the authors' pre-computed SegNet4D labels, plus a Scan Context baseline on the same pairs; prints F1max / EP / recall@100%P
 run_command: docker build --build-arg JOBS=3 -t osrr/bit-tyj__sd-sgm:demo . && docker run --rm --name osrr_sdsgm -v /data/ecervera/replication_scratch/BIT-TYJ__SD-SGM/data:/data -e SEQS=07 -e NPROC=4 osrr/bit-tyj__sd-sgm:demo
 result: success
-result_detail: KITTI 07, 185133 pairs: SD-SGM F1max 0.998 / EP 0.998 / R@P100 0.997 (SGLC predecessor paper reports 0.993/0.991); Scan Context baseline 0.638/0.555 (SGLC paper's SC row 0.662/0.554); 30.5 ms/pair CPU at host load 6-18; seqs 00/08 not run (KITTI S3 download ran at ~75 KB/s)
+result_detail: "KITTI 07, 185133 pairs: SD-SGM F1max 0.998 / EP 0.998 / R@P100 0.997 (SGLC predecessor paper reports 0.993/0.991); Scan Context baseline 0.638/0.555 (SGLC paper's SC row 0.662/0.554); 30.5 ms/pair CPU at host load 6-18; seqs 00/08 not run (KITTI S3 download ran at ~75 KB/s)"
 fixes: Ceres >= 2.1 needed (ceres::Manifold) -> Ubuntu 24.04 (Ceres 2.2) instead of 22.04; Eigen 3.4 rejects double matrix size/index in SemanticGraph::build_graph -> build-time patch to int subinterval in the image copy; Sophus built from source (1.22.10); hard-coded ../config path -> per-process work dirs with generated config; OneDrive labels fetched anonymously with nested-zip range reads (intermittent 403 -> retry)
 image_size: 3.45 GB
 build_minutes: 6
 work_minutes: 65
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
