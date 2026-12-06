@@ -116,7 +116,8 @@ so these numbers are not directly comparable.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2026/repos/BIT-TYJ__SD-SGM
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/BIT-TYJ__SD-SGM.git
+cd BIT-TYJ__SD-SGM
 docker build --progress=plain --build-arg JOBS=3 -t osrr/bit-tyj__sd-sgm:demo .
 # data (host python with: pip install remotezip requests)
 python3 docker/fetch_kitti_seq.py 07 DATA/kitti           # 2.0 GB, KITTI official zip via range requests
